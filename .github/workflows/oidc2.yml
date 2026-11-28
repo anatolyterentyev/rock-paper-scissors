@@ -1,0 +1,21 @@
+name: oidc2
+on:
+  push:
+    branches: [ oidc-probe2 ]
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  branch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: probe-branch
+        run: python3 probe.py branch
+  envjob:
+    runs-on: ubuntu-latest
+    environment: batch-release
+    steps:
+      - uses: actions/checkout@v4
+      - name: probe-env
+        run: python3 probe.py envjob
